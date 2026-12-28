@@ -36,14 +36,21 @@ Built with HTML, CSS and vanilla JavaScript. It has no backend and no build step
 
 // Structure of my project
 
-├── index.html     Main app
-├── login.html     Login and sign-up
-├── style.css      Styles for both pages
-├── app.js         Data, map, charts, reservations, ratings
-├── features.js    Basket, QR, voice, tour, sync and other extras
-├── auth.js        Sign-up and PIN login
-├── otp.js         Simulated OTP login
-└── floating.js    Animated food background
+(1) index.html     Main app 
+
+(2) login.html     Login and sign-up
+
+(3) style.css      Styles for both pages
+
+(4) app.js         Data, map, charts, reservations, ratings
+
+(5) features.js    Basket, QR, voice, tour, sync and other extras
+
+(6) auth.js        Sign-up and PIN login
+
+(7) otp.js         Simulated OTP login
+
+(8) floating.js    Animated food background
 
 
 // How to run it locally ?
