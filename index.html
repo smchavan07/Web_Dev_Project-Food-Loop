@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title> Food Loop </title>
+
+  <script>if (!sessionStorage.getItem('user')) location.replace('login.html');</script>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Poppins:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="hero">
+    <div>
+      <h1>Food Loop 🍲</h1>
+      <p class="tagline">Share surplus food before it goes to waste.</p>
+      <p id="welcome"></p>
+      <button id="logout" type="button">🚪 Log out</button>
+      <button id="theme" type="button">🌙 Dark</button>
+      <button id="commands" type="button">⌨️ Commands</button>
+      <button id="sound" type="button">🔊 Sound on</button>
+    </div>
+    <div class="art" aria-hidden="true"><span>🥗</span><span>🍞</span><span>🍎</span><span>🍛</span></div>
+  </header>
+
+  <div class="impact">
+    <div><strong id="statShared">0</strong><span>servings listed</span></div>
+    <div><strong id="statSaved">0</strong><span>servings reserved</span></div>
+    <div><strong id="statLevel">🌱 Seedling</strong><span id="statNext"></span></div>
+  </div>
+
+  <nav class="tabs">
+    <a href="#/food" data-page="food">🍽️ Food Demand</a>
+    <a href="#/location" data-page="location">🗺️ Location</a>
+    <a href="#/stats" data-page="stats">📊 Pie Chart</a>
+  </nav>
+
+  <main>
+    <div class="page" id="page-food">
+      <section>
+        <h2>📝 List surplus food</h2>
+        <form id="foodForm">
+          <input name="provider" placeholder="Your name / restaurant" required>
+          <input name="title" placeholder="Food name" required>
+          <input name="allergens" placeholder="Allergens, e.g. nuts, milk">
+          <input name="quantity" type="number" min="1" placeholder="Servings" required>
+          <select name="category"><option>Cooked</option><option>Bakery</option><option>Fruits</option></select>
+          <label>Collect before <input name="deadline" type="datetime-local" required></label>
+          <button type="button" id="toMap">📍 Set pickup point</button>
+          <button>Add food</button>
+        </form>
+        <p class="picked">No pickup point set (optional).</p>
+      </section>
+
+      <section>
+        <h2>🙋 Food wanted</h2>
+        <form id="requestForm">
+          <input name="need" placeholder="What do you need?" required>
+          <input name="people" type="number" min="1" placeholder="People" required>
+          <button>Post request</button>
+        </form>
+        <ul id="requests" class="rows"></ul>
+      </section>
+
+      <section>
+        <h2>🥘 Available food</h2>
+        <input id="search" type="search" placeholder="Search food">
+        <button id="voice" type="button">🎤 Voice</button>
+        <select id="sort">
+          <option value="urgent">Ending soonest</option>
+          <option value="most">Most servings</option>
+          <option value="near">Nearest to me</option>
+        </select>
+        <select id="radius">
+          <option value="">Any distance</option>
+          <option value="2">Within 2 km</option>
+          <option value="5">Within 5 km</option>
+          <option value="10">Within 10 km</option>
+        </select>
+        <div id="chips"></div>
+        <div id="list"></div>
+      </section>
+
+      <section id="basketZone">
+        <h2>🧺 Food basket</h2>
+        <ul id="basket" class="rows"></ul>
+        <button id="checkout" type="button">Reserve all</button>
+      </section>
+
+      <section>
+        <h2>📅 Collection schedule</h2>
+        <ul id="reservations" class="rows"></ul>
+      </section>
+
+      <section>
+        <h2>⚡ Recent activity</h2>
+        <ul id="feed" class="rows"></ul>
+      </section>
+    </div>
+
+    <div class="page" id="page-location">
+      <section>
+        <h2>🗺️ Pickup map</h2>
+        <button id="locate" type="button">📍 Find my exact location</button>
+        <button id="backToForm" type="button">⬅️ Back to the form</button>
+        <p class="picked">No pickup point set (optional).</p>
+        <p class="hint">Click the map to set a pickup point, then drag the pin to adjust.</p>
+        <div id="map"></div>
+      </section>
+    </div>
+
+    <div class="page" id="page-stats">
+      <section>
+        <h2>📊 Where the food goes</h2>
+        <div class="charts">
+          <div><canvas id="statusChart"></canvas></div>
+          <div><canvas id="categoryChart"></canvas></div>
+        </div>
+      </section>
+      <section>
+        <h2>♻️ Food waste analytics</h2>
+        <div class="impact">
+          <div><strong id="rescueRate">–</strong><span>rescue rate</span></div>
+          <div><strong id="rescuedKg">0 kg</strong><span>food rescued (approx.)</span></div>
+          <div><strong id="wastedKg">0 kg</strong><span>food wasted (approx.)</span></div>
+        </div>
+        <p id="insight"></p>
+        <canvas id="wasteChart"></canvas>
+        <p class="hint">Estimate assumes 0.4 kg per serving.</p>
+      </section>
+      <section>
+        <h2>⭐ Provider ratings</h2>
+        <ul id="providers" class="rows"></ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="reserveDialog">
+    <form id="reserveForm" method="dialog">
+      <h3 id="reserveTitle"></h3>
+      <input name="name" placeholder="Your name" required>
+      <label>Servings <input name="count" type="number" min="1" value="1" required></label>
+      <label>Pickup slot <select name="pickup" required></select></label>
+      <div>
+        <button value="ok">Confirm</button>
+        <button value="cancel" formnovalidate>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="ticket">
+    <form method="dialog">
+      <h3>🎫 Pickup ticket</h3>
+      <canvas id="qr"></canvas>
+      <p id="ticketText"></p>
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="palette">
+    <input id="commandInput" placeholder="Type a command" autocomplete="off">
+    <ul id="commandList"></ul>
+  </dialog>
+
+  <div id="tour" hidden>
+    <p id="tourText"></p>
+    <button id="next" type="button">Next</button>
+    <button id="skip" type="button">Skip tour</button>
+  </div>
+
+  <p id="toast" role="status"></p>
+
+  <!-- Logout is separate, so it still works if another script fails -->
+  <script>
+    document.getElementById('logout').addEventListener('click', () => {
+      sessionStorage.removeItem('user');
+      location.replace('login.html?logout');
+    });
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="app.js"></script>
+  <script src="features.js"></script>
+</body>
+</html>

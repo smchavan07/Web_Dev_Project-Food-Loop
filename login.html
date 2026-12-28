@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Loop Login</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Poppins:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth">
+
+  <section>
+    <h1>Food Loop 🍲</h1>
+    <h2 id="heading">Log in</h2>
+
+    <form id="authForm">
+      <input name="name" class="signup-only" placeholder="Your name / restaurant" autocomplete="name">
+      <input name="phone" type="tel" inputmode="numeric" placeholder="10-digit phone number" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="username" title="10 digits starting with 6, 7, 8 or 9" required>
+      <input name="pin" type="password" inputmode="numeric" placeholder="PIN (4 to 6 digits)" pattern="[0-9]{4,6}" maxlength="6" autocomplete="current-password" title="4 to 6 digits" required>
+      <input name="confirm" class="signup-only" type="password" inputmode="numeric" placeholder="Confirm PIN" maxlength="6" autocomplete="new-password">
+      <button id="submit">Log in</button>
+    </form>
+
+    <p id="message" role="alert"></p>
+
+    <form id="otpForm" hidden>
+
+      <input name="phone" type="tel" inputmode="numeric" placeholder="10-digit phone number" pattern="[6-9][0-9]{9}" maxlength="10" title="10 digits starting with 6, 7, 8 or 9" required>
+      <button id="send" type="button">Send OTP</button>
+      <p id="sms" role="status"></p>
+
+      <div id="codeStep" hidden>
+        <input name="code" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
+        <button>Verify and log in</button>
+      </div>
+
+      <p id="otpMessage" role="alert"></p>
+
+    </form>
+
+    <button id="method" type="button">Log in with OTP</button>
+    <button id="switch" type="button">New here? Create an account</button>
+
+  </section>
+
+  <script src="floating.js"></script>
+  <script src="auth.js"></script>
+  <script src="otp.js"></script>
+  
+</body>
+</html>

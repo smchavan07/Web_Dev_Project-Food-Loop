@@ -1,0 +1,645 @@
+/* Theme colours: dark mode only swaps these variables */
+:root {
+  --text: #111;
+  --panel: #ffffffdd;
+  --card: #fff;
+  --line: #e2d5ff;
+  --bg: linear-gradient(135deg, #ff9ecb, #d9b3ff 50%, #86c8ff);
+  --brand: linear-gradient(90deg, #b5126f, #3b4fd8);
+}
+
+body.dark {
+  --text: #f2efff;
+  --panel: #1c1f3aee;
+  --card: #262a4d;
+  --line: #474d80;
+  --bg: linear-gradient(135deg, #2a0f2e, #161a38 50%, #0b2a45);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  max-width: 960px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 16px 16px 80px;
+  color: var(--text);
+  background: var(--bg) fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Fredoka', 'Poppins', sans-serif;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: clamp(34px, 7vw, 56px);
+}
+
+h2 {
+  font-size: 26px;
+}
+
+.tagline {
+  margin: 0 0 8px;
+}
+
+.hero,
+section,
+.impact>div {
+  background: var(--panel);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 12px 30px #3b247033;
+}
+
+section {
+  margin-bottom: 16px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.art {
+  font-size: clamp(36px, 8vw, 68px);
+}
+
+.art span {
+  display: inline-block;
+  animation: float 2.4s ease-in-out infinite;
+}
+
+.art span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.art span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.art span:nth-child(4) {
+  animation-delay: 0.9s;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Impact counters */
+.impact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.impact>div {
+  padding: 12px;
+}
+
+.impact strong {
+  display: block;
+  font: 700 28px 'Fredoka', sans-serif;
+}
+
+.impact span {
+  font-size: 13px;
+}
+
+/* Tabs */
+.tabs {
+  position: sticky;
+  top: 8px;
+  z-index: 1500;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 16px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: 0 8px 20px #0003;
+}
+
+.tabs a {
+  flex: 1;
+  padding: 10px 4px;
+  border-radius: 99px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: clamp(12px, 3vw, 16px);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tabs a.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: slide 0.35s ease;
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Forms and buttons */
+input,
+select,
+button {
+  font: inherit;
+  padding: 10px 14px;
+  margin: 4px;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  background: var(--brand);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.chip {
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--line);
+}
+
+.chip.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Food cards */
+#list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+article {
+  background: var(--card);
+  padding: 12px;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px #0002;
+  transition: transform 0.2s;
+}
+
+article:hover {
+  transform: translateY(-4px);
+}
+
+.picture {
+  font-size: 64px;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.Cooked {
+  background: linear-gradient(135deg, #ffe0b2, #ffab91);
+}
+
+.Bakery {
+  background: linear-gradient(135deg, #fff3c4, #e6b980);
+}
+
+.Fruits {
+  background: linear-gradient(135deg, #d7f9c5, #ffc1d6);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-bottom: 6px;
+  border-radius: 99px;
+  background: #d9f7e5;
+  color: #111;
+  font-size: 13px;
+}
+
+.badge.urgent {
+  background: #ffd4d4;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* Requests and reservations */
+.rows {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+dialog select {
+  display: block;
+  width: 100%;
+}
+
+.leaflet-popup-content a {
+  display: inline-block;
+  margin-left: 6px;
+}
+
+.impact .hint {
+  font-size: 12px;
+}
+
+.star {
+  background: none;
+  color: #e89b00;
+  font-size: 22px;
+  padding: 0 2px;
+  margin: 0;
+}
+
+dialog {
+  border: 0;
+  border-radius: 24px;
+  padding: 20px;
+  width: min(360px, 92vw);
+  background: var(--card);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: #0008;
+}
+
+dialog input,
+dialog label {
+  display: block;
+  width: 100%;
+}
+
+/* Map */
+#map {
+  height: 420px;
+  border-radius: 18px;
+  border: 3px solid #1c1f3a;
+  background: #14172b;
+}
+
+#map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(185deg) brightness(0.95) contrast(0.9) saturate(1.6);
+}
+
+.leaflet-popup-content {
+  color: #111;
+}
+
+/* Charts */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.charts>div {
+  min-width: 0;
+}
+
+/* Toast and confetti */
+#toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  width: max-content;
+  max-width: 92vw;
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: #111;
+  color: #fff;
+}
+
+#toast:empty {
+  display: none;
+}
+
+.confetti {
+  position: fixed;
+  top: -30px;
+  z-index: 3000;
+  font-size: 24px;
+  pointer-events: none;
+  animation: fall 1.6s ease-in forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Login page */
+.auth {
+  max-width: 420px;
+  display: grid;
+  align-content: center;
+  text-align: center;
+}
+
+.auth input,
+.auth #submit {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.auth [hidden] {
+  display: none;
+}
+
+#switch {
+  background: none;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+#message {
+  min-height: 1.5em;
+  color: #d11a4a;
+  font-weight: 600;
+}
+
+/* Floating food behind the login card */
+.food-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.food-bg span {
+  position: absolute;
+  line-height: 1;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+
+.food-bg svg {
+  display: block;
+  width: 1.3em;
+  height: 1.3em;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-10px, -14px) rotate(-12deg);
+  }
+
+  to {
+    transform: translate(12px, 16px) rotate(14deg);
+  }
+}
+
+.auth section {
+  background: var(--card);
+}
+
+.auth h1 {
+  font-size: 40px;
+}
+
+/* OTP login */
+#otpForm input,
+#otpForm button {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+
+#otpForm[hidden],
+#authForm[hidden],
+#codeStep[hidden],
+.auth button[hidden] {
+  display: none;
+}
+
+#sms:not(:empty) {
+  padding: 10px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+#otpMessage {
+  color: #d11a4a;
+  font-weight: 600;
+}
+
+#method,
+#switch {
+  background: none;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Card flip */
+#list article {
+  display: grid;
+  perspective: 900px;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.face {
+  grid-area: 1 / 1;
+  background: var(--card);
+  padding: 12px;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px #0002;
+  backface-visibility: hidden;
+  transition: transform 0.6s;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.flipped .front {
+  transform: rotateY(-180deg);
+}
+
+.flipped .back {
+  transform: rotateY(0);
+}
+
+/* Countdown ring */
+.ring {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ring svg {
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 5;
+}
+
+.ring .bar {
+  stroke: #2e9e5b;
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.ring.low .bar {
+  stroke: #d9534f;
+}
+
+/* Basket */
+#basketZone {
+  border: 3px dashed var(--line);
+}
+
+#basketZone.over {
+  border-color: #b5126f;
+  transform: scale(1.01);
+}
+
+#checkout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.reveal.seen {
+  opacity: 1;
+  transform: none;
+}
+
+/* Ticket, command palette, tour */
+#ticket {
+  text-align: center;
+}
+
+#qr {
+  max-width: 100%;
+}
+
+#qr[hidden],
+#voice[hidden],
+#tour[hidden] {
+  display: none;
+}
+
+#commandInput {
+  width: 100%;
+}
+
+#commandList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#commandList button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.spotlight {
+  outline: 4px solid #b5126f;
+  outline-offset: 4px;
+}
+
+#tour {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2500;
+  width: min(340px, 92vw);
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 10px 30px #0006;
+}
+
+#tour p {
+  margin: 0 0 8px;
+}
