@@ -1,5 +1,7 @@
 /* Theme colours: dark mode only swaps these variables */
-:root {
+
+/* Defines color variables: text, panel, card, line, background and brand */
+:root { 
   --text: #111;
   --panel: #ffffffdd;
   --card: #fff;
@@ -8,19 +10,22 @@
   --brand: linear-gradient(90deg, #b5126f, #3b4fd8);
 }
 
+/* Redefines the same variables, so the whole theme changes with one class */
 body.dark {
   --text: #f2efff;
   --panel: #1c1f3aee;
   --card: #262a4d;
   --line: #474d80;
   --bg: linear-gradient(135deg, #2a0f2e, #161a38 50%, #0b2a45);
-  color-scheme: dark;
+  color-scheme: dark; /* Native controls render in dark style */
 }
 
+/* Padding and border are included in width */
 * {
   box-sizing: border-box;
 }
 
+/* Font, 960px maximum width, centered, fixed gradient background */
 body {
   font-family: 'Poppins', system-ui, sans-serif;
   max-width: 960px;
@@ -31,6 +36,7 @@ body {
   background: var(--bg) fixed;
 }
 
+/* Heading Font; clamp() makes the title size fluid */
 h1,
 h2,
 h3 {
@@ -50,6 +56,7 @@ h2 {
   margin: 0 0 8px;
 }
 
+/* Shared rounded panel with shadow */
 .hero,
 section,
 .impact>div {
@@ -63,6 +70,7 @@ section {
   margin-bottom: 16px;
 }
 
+/* Flexbox header that wraps on small screens */
 .hero {
   display: flex;
   flex-wrap: wrap;
@@ -75,6 +83,7 @@ section {
   font-size: clamp(36px, 8vw, 68px);
 }
 
+/* The header emojis bob up and down with staggered delays */
 .art span {
   display: inline-block;
   animation: float 2.4s ease-in-out infinite;
@@ -98,7 +107,8 @@ section {
   }
 }
 
-/* Impact counters */
+/* Impact counters: Grid with repeat(auto-fit, minmax(180px, 1fr)
+                    Columns adjust without the media quereies  */
 .impact {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -120,7 +130,7 @@ section {
   font-size: 13px;
 }
 
-/* Tabs */
+/* Tabs: Sticky pill navigation above the map (z-index: 1500) */
 .tabs {
   position: sticky;
   top: 8px;
@@ -150,6 +160,7 @@ section {
   color: #fff;
 }
 
+/* Shows only the active view, with a fade-up */
 .page {
   display: none;
 }
@@ -166,7 +177,7 @@ section {
   }
 }
 
-/* Forms and buttons */
+/* Forms and buttons: Common rounded form styling */
 input,
 select,
 button {
@@ -190,6 +201,7 @@ button {
   transition: transform 0.1s;
 }
 
+/* Lift on hover; shrink on press */
 button:hover {
   transform: translateY(-2px);
 }
@@ -198,6 +210,7 @@ button:active {
   transform: scale(0.95);
 }
 
+/* Category filter buttons */
 .chip {
   background: var(--card);
   color: var(--text);
@@ -209,7 +222,7 @@ button:active {
   color: #fff;
 }
 
-/* Food cards */
+/* Responsive grid of food cards */
 #list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -229,6 +242,7 @@ article:hover {
   transform: translateY(-4px);
 }
 
+/* Large category emoji on the matching gradient */
 .picture {
   font-size: 64px;
   text-align: center;
@@ -258,6 +272,7 @@ article:hover {
   font-size: 13px;
 }
 
+/* Pulsing red label (visible on overdue bookings) */
 .badge.urgent {
   background: #ffd4d4;
   animation: pulse 1.2s infinite;
@@ -269,13 +284,13 @@ article:hover {
   }
 }
 
-/* Requests and reservations */
 .rows {
   list-style: none;
   padding: 0;
   margin: 8px 0 0;
 }
 
+/* Requests and reservations: Flex rows for requests, basket, bookings and feed */
 .rows li {
   display: flex;
   flex-wrap: wrap;
@@ -310,6 +325,7 @@ dialog select {
   margin: 0;
 }
 
+/* Pop-up box and a dimmed pages behind it */
 dialog {
   border: 0;
   border-radius: 24px;
@@ -329,7 +345,7 @@ dialog label {
   width: 100%;
 }
 
-/* Map */
+/* Sizes the Map; invert plus hue rotation gives dark tiles */
 #map {
   height: 420px;
   border-radius: 18px;
@@ -345,7 +361,7 @@ dialog label {
   color: #111;
 }
 
-/* Charts */
+/* Grid holding two charts */
 .charts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -356,7 +372,7 @@ dialog label {
   min-width: 0;
 }
 
-/* Toast and confetti */
+/* Toast and confetti: fixed notification, hidden when it has no text */
 #toast {
   position: fixed;
   bottom: 16px;
@@ -376,6 +392,7 @@ dialog label {
   display: none;
 }
 
+/* Falling, rotating celebration emoji */
 .confetti {
   position: fixed;
   top: -30px;
@@ -391,6 +408,7 @@ dialog label {
   }
 }
 
+/* Turns off animation for sers who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
 
   *,
@@ -400,7 +418,7 @@ dialog label {
   }
 }
 
-/* Login page */
+/* Login page: centered login card and full-width inputs */
 .auth {
   max-width: 420px;
   display: grid;
@@ -415,6 +433,7 @@ dialog label {
   margin: 8px 0;
 }
 
+/* Needed beacuse display: block would otherwise defeat the hidden attribute */
 .auth [hidden] {
   display: none;
 }
@@ -432,6 +451,7 @@ dialog label {
 }
 
 /* Floating food behind the login card */
+/* Fixed layer behind the card; pointer-events: none lets clicks pass through */
 .food-bg {
   position: fixed;
   inset: 0;
@@ -504,7 +524,7 @@ dialog label {
   text-decoration: underline;
 }
 
-/* Card flip */
+/* Card flip: 3D Card flip: front and back share one grid cell */
 #list article {
   display: grid;
   perspective: 900px;
@@ -535,7 +555,7 @@ dialog label {
   transform: rotateY(0);
 }
 
-/* Countdown ring */
+/* Countdown ring: SVG Countdown ring using stroke-dasharray: 100; red when low */
 .ring {
   display: flex;
   align-items: center;
@@ -570,6 +590,7 @@ dialog label {
   border: 3px dashed var(--line);
 }
 
+/* Highlights the basket while a card is dragged over it */
 #basketZone.over {
   border-color: #b5126f;
   transform: scale(1.01);
@@ -580,7 +601,7 @@ dialog label {
   cursor: not-allowed;
 }
 
-/* Scroll reveal */
+/* Scroll reveal: sections fade when scrolled into a view */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -623,6 +644,7 @@ dialog label {
   text-align: left;
 }
 
+/* Outlines the tour target ans positions the tip box */
 .spotlight {
   outline: 4px solid #b5126f;
   outline-offset: 4px;
