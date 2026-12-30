@@ -1,38 +1,55 @@
-<!DOCTYPE html>
+<!DOCTYPE html> <!--Selects HTML5 Standards Mode and declares the lnaguage-->
 <html lang="en">
 
 <head>
 
-  <meta charset="UTF-8">
+  <meta charset="UTF-8"> <!--UTF-8 text including emoji and correct scaling on phones-->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Food Loop Login</title>
+
+  <!--Loads Fredoka and Poppins then style.css-->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Poppins:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="auth">
+<body class="auth"> <!--Applies the login page layout-->
 
   <section>
     <h1>Food Loop 🍲</h1>
     <h2 id="heading">Log in</h2>
 
-    <form id="authForm">
+    <form id="authForm"> <!--Name, phone, PIN and confirm PIN-->
       <input name="name" class="signup-only" placeholder="Your name / restaurant" autocomplete="name">
+
+      <!--class="signup-only" shows the features only while creating the account -->
+
       <input name="phone" type="tel" inputmode="numeric" placeholder="10-digit phone number" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="username" title="10 digits starting with 6, 7, 8 or 9" required>
+
+      <!--Phones numbers must be of 10 digits starting from numbers 6/7/8 or 9-->
+
       <input name="pin" type="password" inputmode="numeric" placeholder="PIN (4 to 6 digits)" pattern="[0-9]{4,6}" maxlength="6" autocomplete="current-password" title="4 to 6 digits" required>
+
+      <!--PIN must be of 4 digits or 6 digits-->
+
       <input name="confirm" class="signup-only" type="password" inputmode="numeric" placeholder="Confirm PIN" maxlength="6" autocomplete="new-password">
+
+      <!--inputmode and autocomplete: numeric keypad on phones; browser autofils hints-->
       <button id="submit">Log in</button>
     </form>
 
     <p id="message" role="alert"></p>
+    <!--Scrren readers announce messages-->
 
     <form id="otpForm" hidden>
+      <!--OTP Login, is hidden until chosen-->
 
       <input name="phone" type="tel" inputmode="numeric" placeholder="10-digit phone number" pattern="[6-9][0-9]{9}" maxlength="10" title="10 digits starting with 6, 7, 8 or 9" required>
       <button id="send" type="button">Send OTP</button>
       <p id="sms" role="status"></p>
 
       <div id="codeStep" hidden>
+        <!--OTP input, showen after clicked on send OTP-->
         <input name="code" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
         <button>Verify and log in</button>
       </div>
@@ -41,11 +58,13 @@
 
     </form>
 
+    <!--Stops a button from submitting its form-->
     <button id="method" type="button">Log in with OTP</button>
     <button id="switch" type="button">New here? Create an account</button>
 
   </section>
 
+  <!--DOM exists before the script runs; order matters because otp.js uses auth.js-->
   <script src="floating.js"></script>
   <script src="auth.js"></script>
   <script src="otp.js"></script>
