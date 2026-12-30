@@ -1,21 +1,25 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="en">
 
 <head>
 
-  <meta charset="UTF-8">
+  <meta charset="UTF-8"> 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title> Food Loop </title>
 
+  <!--Sends logged-out version to login.html before the page shows-->
   <script>if (!sessionStorage.getItem('user')) location.replace('login.html');</script>
 
+  <!--Styles the map controls and tiles-->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Poppins:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <!--Ttile, welcome text, logout, theme, commands and sound buttons-->
+
   <header class="hero">
     <div>
       <h1>Food Loop 🍲</h1>
@@ -26,15 +30,17 @@
       <button id="commands" type="button">⌨️ Commands</button>
       <button id="sound" type="button">🔊 Sound on</button>
     </div>
+    <!--Hides decorative emojis from screen readers-->
     <div class="art" aria-hidden="true"><span>🥗</span><span>🍞</span><span>🍎</span><span>🍛</span></div>
   </header>
 
-  <div class="impact">
+  <div class="impact"> <!--Three live counters-->
     <div><strong id="statShared">0</strong><span>servings listed</span></div>
     <div><strong id="statSaved">0</strong><span>servings reserved</span></div>
     <div><strong id="statLevel">🌱 Seedling</strong><span id="statNext"></span></div>
   </div>
 
+  <!--Hash based Navigations-->
   <nav class="tabs">
     <a href="#/food" data-page="food">🍽️ Food Demand</a>
     <a href="#/location" data-page="location">🗺️ Location</a>
@@ -42,9 +48,12 @@
   </nav>
 
   <main>
+    <!--Food location and stats views; only one is visible-->
     <div class="page" id="page-food">
       <section>
         <h2>📝 List surplus food</h2>
+
+        <!--Provider lists food: required, min, datetime-local validate input-->
         <form id="foodForm">
           <input name="provider" placeholder="Your name / restaurant" required>
           <input name="title" placeholder="Food name" required>
@@ -60,6 +69,8 @@
 
       <section>
         <h2>🙋 Food wanted</h2>
+
+        <!--Reciever posts what they need-->
         <form id="requestForm">
           <input name="need" placeholder="What do you need?" required>
           <input name="people" type="number" min="1" placeholder="People" required>
@@ -70,6 +81,7 @@
 
       <section>
         <h2>🥘 Available food</h2>
+        <!--Search, sort and distance filter-->
         <input id="search" type="search" placeholder="Search food">
         <button id="voice" type="button">🎤 Voice</button>
         <select id="sort">
@@ -89,6 +101,7 @@
 
       <section id="basketZone">
         <h2>🧺 Food basket</h2>
+        <!--Containers that JavaScript fills-->
         <ul id="basket" class="rows"></ul>
         <button id="checkout" type="button">Reserve all</button>
       </section>
@@ -111,13 +124,14 @@
         <button id="backToForm" type="button">⬅️ Back to the form</button>
         <p class="picked">No pickup point set (optional).</p>
         <p class="hint">Click the map to set a pickup point, then drag the pin to adjust.</p>
-        <div id="map"></div>
+        <div id="map"></div> <!--Leaflet draws the map here-->
       </section>
     </div>
 
     <div class="page" id="page-stats">
       <section>
         <h2>📊 Where the food goes</h2>
+        <!--Chart.js draws charts-->
         <div class="charts">
           <div><canvas id="statusChart"></canvas></div>
           <div><canvas id="categoryChart"></canvas></div>
@@ -154,6 +168,7 @@
     </form>
   </dialog>
 
+  <!--The QR is drawn on qr. Native pop-ups for reservation, ticket and command palette-->
   <dialog id="ticket">
     <form method="dialog">
       <h3>🎫 Pickup ticket</h3>
@@ -183,6 +198,8 @@
       location.replace('login.html?logout');
     });
   </script>
+
+  <!--Leafelt, Chart.js and qrcode-generator load before app.js and feature.js-->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
