@@ -1,8 +1,11 @@
 // Extra DOM features. Loads after app.js and reuses its data and helpers.
 
-// ---------- 1. Card flip, countdown ring and drag source ----------
+// Card flip, countdown ring and drag source
+
 const flipped = new Set(); // remembered, because render() rebuilds the cards
 
+
+// Builds the SVG ring; stores deadline and total time in dataset
 function ring(f) {
   const box = make('div', '', 'ring');
   box.dataset.deadline = f.deadline;
@@ -12,21 +15,31 @@ function ring(f) {
   return box;
 }
 
+
+// Toggles the class; inert disables the hidden face
 function setFlip(card, on) {
   card.classList.toggle('flipped', on);
   card.querySelector('.front').inert = on; // the hidden face cannot be clicked or tabbed to
   card.querySelector('.back').inert = !on;
 }
 
+
+// Adds ring, two faces, extra buttons and draggable to each card
 function decorateCards() {
+
   document.querySelectorAll('#list article').forEach((card) => {
+
     const id = card.querySelector('[data-action=reserve]').dataset.id;
     const f = listings.find((item) => item.id === id);
+
     card.querySelector('.badge').replaceWith(ring(f)); // the ring replaces the text badge
     const front = make('div', '', 'face front');
+
     front.append(...card.childNodes,
       actionButton('🧺 Add', 'add', id), actionButton('Details', 'flip', id), actionButton('Share', 'share', id));
+
     const back = make('div', '', 'face back');
+
     back.append(
       make('h3', f.title),
       make('p', `⚠️ Contains: ${f.allergens || 'not stated by provider'}`),
@@ -34,6 +47,7 @@ function decorateCards() {
       make('p', ratingText(providerOf(f))),
       make('p', f.location ? '📍 Pickup point is on the map' : '📍 No map point added'),
       actionButton('Back', 'flip', id));
+
     card.append(front, back);
     card.dataset.id = id;
     card.draggable = true;
@@ -49,6 +63,7 @@ function decorateCards() {
 const sortedBookings = () => [...reservations].sort((a, b) => !!a.done - !!b.done || a.pickup - b.pickup);
 
 function drawRings() {
+
   document.querySelectorAll('.ring').forEach((box) => {
     const left = Math.max(box.dataset.deadline - Date.now(), 0);
     const percent = Math.min((left / box.dataset.total) * 100, 100);
@@ -72,7 +87,8 @@ let lastSecond = 0;
   requestAnimationFrame(tick);
 })();
 
-// ---------- 2. Drag-and-drop basket ----------
+
+// Drag-and-drop basket 
 const basket = new Map(); // food id -> servings
 
 function addToBasket(id) {
@@ -135,7 +151,7 @@ $('checkout').addEventListener('click', () => {
   commit();
 });
 
-// ---------- 3. QR pickup ticket ----------
+// QR Pickup ticket
 function showTicket(r) {
   const code = r.id.slice(0, 4).toUpperCase();
   $('ticketText').textContent = `${r.title} × ${r.count} · Pickup code ${code}`;
@@ -161,7 +177,7 @@ function showTicket(r) {
   $('ticket').showModal();
 }
 
-// ---------- 4. Share a listing ----------
+// Share a listing
 async function share(f) {
   const where = f.location ? ` https://www.google.com/maps?q=${f.location.lat},${f.location.lng}` : '';
   const text = `${f.title} from ${providerOf(f)}, collect before ${new Date(f.deadline).toLocaleString()}.${where}`;
@@ -175,6 +191,7 @@ async function share(f) {
     if (error.name !== 'AbortError') prompt('Copy this message:', text);
   }
 }
+
 
 // One delegated listener for the new buttons
 document.querySelector('main').addEventListener('click', (e) => {
@@ -192,7 +209,7 @@ document.querySelector('main').addEventListener('click', (e) => {
   else if (action === 'ticket') showTicket(reservations.find((r) => r.id === id));
 });
 
-// ---------- 5. Activity feed ----------
+// Activity Feed
 const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
 function drawFeed() {
@@ -211,7 +228,7 @@ document.addEventListener('activity', (e) => {
   drawFeed();
 });
 
-// ---------- 6. Live sync between tabs ----------
+// Live sync between tabs
 // "storage" fires in every OTHER tab of this site when localStorage changes
 window.addEventListener('storage', (e) => {
   if (!['listings', 'reservations', 'requests', 'activity', null].includes(e.key)) return;
@@ -221,7 +238,7 @@ window.addEventListener('storage', (e) => {
   render();
 });
 
-// ---------- 7. Voice search ----------
+// Voice search 
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 function applyVoice(phrase) {
@@ -246,7 +263,8 @@ if (Recognition) {
   });
 } else $('voice').hidden = true;
 
-// ---------- 8. Command palette (Ctrl+K) ----------
+
+// Command palette (Ctrl+K)
 const go = (page) => () => (location.hash = `#/${page}`);
 const focusField = (selector) => () => {
   location.hash = '#/food';
@@ -312,7 +330,7 @@ $('commandInput').addEventListener('keydown', (e) => {
   }
 });
 
-// ---------- 9. Guided tour ----------
+// Guided Tour
 const steps = [
   ['#foodForm', 'List your surplus food here.'],
   ['#search', 'Search by name, or use the mic.'],
@@ -361,7 +379,8 @@ window.addEventListener('scroll', placeTip);
 window.addEventListener('resize', placeTip);
 window.addEventListener('hashchange', () => !$('tour').hidden && location.hash !== '#/food' && endTour());
 
-// ---------- 10. Scroll reveal ----------
+
+// Scroll Reveal
 const revealer = new IntersectionObserver((entries) => entries.forEach((entry) => {
   if (!entry.isIntersecting) return;
   entry.target.classList.add('seen');
@@ -372,7 +391,8 @@ document.querySelectorAll('main section').forEach((section) => {
   revealer.observe(section);
 });
 
-// ---------- Start ----------
+
+// Start
 document.addEventListener('rendered', () => {
   decorateCards();
   drawBasket();
